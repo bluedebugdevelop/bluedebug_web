@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site-config";
 import { apps } from "@/data/apps";
+import { serviceLinks } from "@/data/services";
 
 export default function Footer() {
   return (
     <footer style={{ borderTop: "1px solid var(--line-strong)" }}>
       <div className="mx-auto w-[min(1180px,92vw)] py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <Image
@@ -18,7 +19,7 @@ export default function Footer() {
                 className="h-8 w-8 object-contain"
               />
               <span className="font-display text-[20px] font-extrabold tracking-[-0.04em]">
-                Bluedebug
+                BlueDebug
               </span>
             </div>
             <p
@@ -41,7 +42,9 @@ export default function Footer() {
               Secciones
             </div>
             <ul className="flex flex-col gap-2.5">
-              {site.nav.map((item) => (
+              {site.nav
+                .filter((item) => item.href !== "/automatizacion-de-procesos")
+                .map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
@@ -50,6 +53,21 @@ export default function Footer() {
                   >
                     {item.label}
                   </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div className="mono mb-4" style={{ color: "var(--ink-faint)" }}>
+              Servicios
+            </div>
+            <ul className="flex flex-col gap-2.5">
+              {serviceLinks.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/${s.slug}`} className="text-[13.5px]" style={{ color: "var(--ink-soft)" }}>
+                    {s.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -80,9 +98,9 @@ export default function Footer() {
           style={{ borderTop: "1px solid var(--line)", color: "var(--ink-faint)" }}
         >
           <span>
-            © {new Date().getFullYear()} Bluedebug — Automatización de procesos
+            © {new Date().getFullYear()} BlueDebug — Automatización de procesos
           </span>
-          <span>Hecho en España</span>
+          <span>Hecho en Gijón, Asturias</span>
         </div>
       </div>
     </footer>

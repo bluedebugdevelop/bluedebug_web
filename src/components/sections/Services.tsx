@@ -1,9 +1,13 @@
+import Link from "next/link";
+
 type Service = {
   code: string;
   title: string;
   text: string;
   examples: string[];
   wide?: boolean;
+  href: string;
+  linkLabel: string;
 };
 
 const SERVICES: Service[] = [
@@ -13,18 +17,24 @@ const SERVICES: Service[] = [
     text: "Todo lo que alguien hace cada semana siguiendo siempre los mismos pasos es candidato. Lo replicamos en un sistema que corre solo y avisa cuando algo se sale del guion.",
     examples: ["Facturas", "Altas de cliente", "Informes", "Avisos"],
     wide: true,
+    href: "/automatizacion-de-procesos",
+    linkLabel: "Ver automatización de procesos",
   },
   {
     code: "S-02",
     title: "Integración entre sistemas",
     text: "Tu ERP, tu CRM, tu hoja de cálculo y tu correo dejan de ser islas. Los datos viajan solos y en una sola dirección.",
     examples: ["APIs", "Webhooks", "Migraciones"],
+    href: "/integracion-de-sistemas",
+    linkLabel: "Ver integración de sistemas",
   },
   {
     code: "S-03",
     title: "Paneles y datos de verdad",
     text: "Un sitio donde mirar cómo va el negocio hoy, no el mes pasado. Con los números que de verdad usas para decidir.",
     examples: ["Dashboards", "Alertas", "Exportables"],
+    href: "/paneles-de-control",
+    linkLabel: "Ver paneles de control",
   },
   {
     code: "S-04",
@@ -32,6 +42,8 @@ const SERVICES: Service[] = [
     text: "Cuando no existe la herramienta que necesitas, la construimos. Móvil y web, en producción, con mantenimiento.",
     examples: ["React Native", "Next.js", "Cloud"],
     wide: true,
+    href: "/aplicaciones-a-medida",
+    linkLabel: "Ver aplicaciones a medida",
   },
 ];
 
@@ -66,6 +78,13 @@ export default function Services() {
                 <p className="mt-3 text-[0.95rem] leading-[1.65]" style={{ color: "var(--ink-soft)" }}>
                   {service.text}
                 </p>
+                <Link
+                  href={service.href}
+                  className="mt-5 text-[0.9rem] font-semibold underline-offset-4 hover:underline"
+                  style={{ color: "var(--blue)" }}
+                >
+                  {service.linkLabel} ⟶
+                </Link>
                 <ul className="mono mt-6 flex flex-wrap gap-2 pt-5" style={{ borderTop: "1px solid var(--line)" }}>
                   {service.examples.map((example) => (
                     <li

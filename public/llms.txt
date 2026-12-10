@@ -1,4 +1,4 @@
-# Bluedebug
+# BlueDebug
 
 > Ingeniería de procesos y automatización para empresas. Auditamos el trabajo
 > manual que hace un equipo, lo medimos en horas y construimos el sistema que
@@ -15,6 +15,13 @@
   decidir, no informes de hace un mes.
 - **Aplicaciones a medida** — móvil y web, en producción y con mantenimiento.
   React Native y Next.js.
+
+Más detalle:
+
+- https://bluedebug.com/automatizacion-de-procesos/
+- https://bluedebug.com/integracion-de-sistemas/
+- https://bluedebug.com/paneles-de-control/
+- https://bluedebug.com/aplicaciones-a-medida/
 
 ## Método
 
@@ -43,4 +50,4 @@ La primera consultoría es gratuita; solo se presupuesta el desarrollo.
 
 - Email: bluedebug.contact@gmail.com
 - Primera consultoría gratuita y sin compromiso.
-- Ámbito: España.
+- Gijón, Asturias. Ámbito: España.
