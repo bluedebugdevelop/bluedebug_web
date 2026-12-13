@@ -22,3 +22,6 @@
   convention file is emitted without one (served as octet-stream).
 - Dynamic routes need `generateStaticParams` + `dynamicParams = false`.
 - Prefetch requests for `/portfolio/*` segment files 404 in the console (Next 16 export naming); navigation is fine.
+- Pages cannot answer 301: old URLs are static pages with a meta refresh in `public/vistas/`. The VBStats legal ones
+  are linked from the installed app — do not delete them.
+- Service pages: `src/data/services.ts` + `app/[service]/page.tsx`. Adding one there puts it in the footer and sitemap.
