@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { motion } from "motion/react";
 import { site } from "@/lib/site-config";
 
@@ -24,12 +24,15 @@ export default function Contact() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>("idle");
+  const areaLabelId = useId();
+  const areaErrorId = useId();
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    const payload = { ...form, email: form.email.trim() };
     const next: Record<string, string> = {};
     if (!form.name.trim()) next.name = "Hace falta tu nombre";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = "Email no válido";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) next.email = "Email no válido";
     if (!form.area) next.area = "Elige una opción";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -39,7 +42,7 @@ export default function Contact() {
       const response = await fetch(site.contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
       const data = await response.json().catch(() => null);
       if (response.ok) setState("sent");
@@ -79,6 +82,11 @@ export default function Contact() {
           </ul>
         </div>
 
+        {/* Always mounted so screen readers announce the text when it appears. */}
+        <p role="status" className="sr-only">
+          {state === "sent" ? "Mensaje recibido. Te escribimos en cuanto lo veamos" : ""}
+        </p>
+
         {state === "sent" ? (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -105,6 +113,9 @@ export default function Contact() {
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
                 label="Nombre *"
+                autoComplete="name"
+                maxLength={120}
+                required
                 value={form.name}
                 onChange={(v) => setForm({ ...form, name: v })}
                 error={errors.name}
@@ -112,6 +123,9 @@ export default function Contact() {
               <Field
                 label="Email *"
                 type="email"
+                autoComplete="email"
+                maxLength={254}
+                required
                 value={form.email}
                 onChange={(v) => setForm({ ...form, email: v })}
                 error={errors.email}
@@ -119,21 +133,29 @@ export default function Contact() {
             </div>
             <Field
               label="Empresa"
+              autoComplete="organization"
+              maxLength={160}
               value={form.company}
               onChange={(v) => setForm({ ...form, company: v })}
             />
 
             <div>
-              <span className="mono block" style={{ color: "var(--ink-faint)" }}>
+              <span id={areaLabelId} className="mono block" style={{ color: "var(--ink-faint)" }}>
                 ¿Por dónde empezamos? *
               </span>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div
+                role="group"
+                aria-labelledby={areaLabelId}
+                aria-describedby={errors.area ? areaErrorId : undefined}
+                className="mt-3 flex flex-wrap gap-2"
+              >
                 {AREAS.map((area) => {
                   const active = form.area === area;
                   return (
                     <button
                       key={area}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setForm({ ...form, area })}
                       className="mono px-3 py-2 transition-colors duration-150"
                       style={{
@@ -148,7 +170,7 @@ export default function Contact() {
                 })}
               </div>
               {errors.area && (
-                <p className="mono mt-2" style={{ color: "var(--signal)" }}>
+                <p id={areaErrorId} role="alert" className="mono mt-2" style={{ color: "var(--signal)" }}>
                   {errors.area}
                 </p>
               )}
@@ -160,10 +182,12 @@ export default function Contact() {
               </span>
               <textarea
                 rows={3}
+                maxLength={4000}
+                autoComplete="off"
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Qué proceso te está comiendo el tiempo…"
-                className="mt-2 w-full px-4 py-3 text-[0.92rem] outline-none"
+                className={`mt-2 w-full px-4 py-3 text-[0.92rem] ${FOCUS}`}
                 style={{
                   background: "var(--paper)",
                   border: "1px solid var(--line-strong)",
@@ -182,7 +206,7 @@ export default function Contact() {
             </button>
 
             {state === "unconfigured" && (
-              <p className="mono leading-[1.8]" style={{ color: "var(--signal)" }}>
+              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal)" }}>
                 El envío todavía no está conectado. Escríbenos directamente a{" "}
                 <a href={`mailto:${site.email}`} className="underline">
                   {site.email}
@@ -190,7 +214,7 @@ export default function Contact() {
               </p>
             )}
             {state === "error" && (
-              <p className="mono leading-[1.8]" style={{ color: "var(--signal)" }}>
+              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal)" }}>
                 No hemos podido enviarlo. Prueba otra vez o escríbenos a{" "}
                 <a href={`mailto:${site.email}`} className="underline">
                   {site.email}
@@ -204,29 +228,47 @@ export default function Contact() {
   );
 }
 
+const FOCUS =
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-[var(--blue)]";
+
 function Field({
   label,
   value,
   onChange,
   error,
   type = "text",
+  autoComplete,
+  maxLength,
+  required,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   error?: string;
   type?: string;
+  autoComplete?: string;
+  maxLength?: number;
+  required?: boolean;
 }) {
+  const errorId = useId();
+  const labelId = useId();
+
   return (
     <label className="block">
-      <span className="mono block" style={{ color: "var(--ink-faint)" }}>
+      <span id={labelId} className="mono block" style={{ color: "var(--ink-faint)" }}>
         {label}
       </span>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full px-4 py-3 text-[0.92rem] outline-none"
+        autoComplete={autoComplete}
+        maxLength={maxLength}
+        aria-labelledby={labelId}
+        aria-required={required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className={`mt-2 w-full px-4 py-3 text-[0.92rem] ${FOCUS}`}
         style={{
           background: "var(--paper)",
           border: `1px solid ${error ? "var(--signal)" : "var(--line-strong)"}`,
@@ -234,7 +276,7 @@ function Field({
         }}
       />
       {error && (
-        <span className="mono mt-1.5 block" style={{ color: "var(--signal)" }}>
+        <span id={errorId} role="alert" className="mono mt-1.5 block" style={{ color: "var(--signal)" }}>
           {error}
         </span>
       )}

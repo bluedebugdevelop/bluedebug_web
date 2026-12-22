@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { apps, getApp } from "@/data/apps";
+import { site } from "@/lib/site-config";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -26,6 +27,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     openGraph: {
       title: `${app.name} — ${app.tagline}`,
       description: app.description,
+      url: `${site.domain}/portfolio/${app.slug}/`,
+      siteName: site.name,
+      locale: "es_ES",
+      type: "website",
       images: [{ url: app.coverImage }],
     },
     // Without this the layout's twitter title and description leak into every card.
