@@ -25,12 +25,13 @@ export default function Calculator() {
 
   const result = useMemo(() => {
     const weekly = people * hours * RECOVERY_RATE;
-    const monthly = weekly * 4.33;
     const yearlyHours = weekly * 46;
+    const monthly = yearlyHours / 12;
     const yearlyCost = yearlyHours * cost;
     const data = Array.from({ length: 12 }, (_, i) => ({
       date: new Date(BASE_YEAR, i, 1),
-      horas: Math.round(monthly * (i + 1)),
+      // Multiply before dividing so the last point matches the yearly figure.
+      horas: Math.round((yearlyHours * (i + 1)) / 12),
     }));
     return { weekly, monthly, yearlyHours, yearlyCost, data };
   }, [people, hours, cost]);

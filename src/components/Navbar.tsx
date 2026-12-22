@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site-config";
@@ -8,6 +8,19 @@ import { site } from "@/lib/site-config";
 export default function Navbar() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const filled = solid || open;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -20,8 +33,8 @@ export default function Navbar() {
     <header
       className="fixed top-0 inset-x-0 z-50 transition-colors duration-200"
       style={{
-        background: solid ? "rgba(245,247,249,0.94)" : "transparent",
-        borderBottom: `1px solid ${solid ? "var(--line)" : "transparent"}`,
+        background: filled ? "rgba(245,247,249,0.94)" : "transparent",
+        borderBottom: `1px solid ${filled ? "var(--line)" : "transparent"}`,
       }}
     >
       <div className="mx-auto flex h-[68px] w-[min(1180px,92vw)] items-center justify-between">
@@ -58,7 +71,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
+          <Link
             href="/#contacto"
             className="hidden text-[13px] font-semibold text-white transition-transform duration-150 sm:inline-flex"
             style={{ background: "var(--blue)", padding: "11px 20px" }}
@@ -66,8 +79,9 @@ export default function Navbar() {
             onMouseLeave={(e) => (e.currentTarget.style.background = "var(--blue)")}
           >
             Agendar llamada
-          </a>
+          </Link>
           <button
+            ref={toggleRef}
             type="button"
             aria-label="Menú"
             aria-expanded={open}
@@ -98,14 +112,14 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
-            <a
+            <Link
               href="/#contacto"
               onClick={() => setOpen(false)}
               className="mt-4 mb-2 py-3 text-center text-[13px] font-semibold text-white"
               style={{ background: "var(--blue)" }}
             >
               Agendar llamada
-            </a>
+            </Link>
           </nav>
         </div>
       )}
