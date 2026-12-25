@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import AreaChart, { Area } from "@/components/charts/area-chart";
-import Grid from "@/components/charts/grid";
-import XAxis from "@/components/charts/x-axis";
+import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { CALCULATOR_EVENT } from "@/components/sections/Contact";
+
+// The chart library is heavy and far below the fold: it is fetched when the section gets close.
+const CalculatorChart = dynamic(() => import("@/components/sections/CalculatorChart"), { ssr: false });
 
 const BASE_YEAR = 2026;
 
@@ -23,6 +24,23 @@ export default function Calculator() {
   const [people, setPeople] = useState(4);
   const [hours, setHours] = useState(6);
   const [cost, setCost] = useState(22);
+  const [near, setNear] = useState(false);
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const result = useMemo(() => {
     const weekly = people * hours * RECOVERY_RATE;
@@ -39,7 +57,8 @@ export default function Calculator() {
   }, [people, hours, cost]);
 
   function sendToForm() {
-    const line = `Datos de la calculadora: ${people} ${people === 1 ? "persona" : "personas"}, ${hours} h a la semana cada una, ${cost} € por hora.`;
+    const who = people === 1 ? `1 persona, ${hours} h a la semana` : `${people} personas, ${hours} h a la semana cada una`;
+    const line = `Datos de la calculadora: ${who}, ${cost} € por hora.`;
     window.dispatchEvent(new CustomEvent(CALCULATOR_EVENT, { detail: line }));
   }
 
@@ -112,23 +131,9 @@ export default function Calculator() {
               </span>
             </div>
 
-            <AreaChart
-              data={result.data}
-              xDataKey="date"
-              aspectRatio="16 / 7"
-              margin={{ top: 16, right: 8, bottom: 28, left: 34 }}
-              revealSignature={`${people}-${hours}-${cost}`}
-            >
-              <Grid />
-              <XAxis numTicks={4} />
-              <Area
-                dataKey="horas"
-                stroke="var(--blue)"
-                fill="var(--blue)"
-                fillOpacity={0.16}
-                strokeWidth={2.2}
-              />
-            </AreaChart>
+            <div ref={chartRef} className="aspect-[16/7]">
+              {near && <CalculatorChart data={result.data} revealSignature={`${people}-${hours}-${cost}`} />}
+            </div>
 
             <a
               href="#contacto"
