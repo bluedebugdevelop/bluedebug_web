@@ -5,6 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site-config";
 
+/** Las anclas van con <a>; las páginas, con Link, que añade la barra final y evita el 301. */
+const navItem = (href: string) => (href.includes("#") ? "a" : Link);
+
 export default function Navbar() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -55,19 +58,19 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {site.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[13.5px] font-medium transition-colors"
-              style={{ color: "var(--ink-soft)" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--blue)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--ink-soft)")}
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-8 lg:flex">
+          {site.nav.map((item) => {
+            const Item = navItem(item.href);
+            return (
+              <Item
+                key={item.href}
+                href={item.href}
+                className="text-[13.5px] font-medium text-[var(--ink-soft)] transition-colors hover:text-[var(--blue)]"
+              >
+                {item.label}
+              </Item>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -86,7 +89,7 @@ export default function Navbar() {
             aria-label="Menú"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden"
+            className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] lg:hidden"
             style={{ border: "1px solid var(--line-strong)" }}
           >
             <span className="block h-px w-4" style={{ background: "var(--ink)" }} />
@@ -97,21 +100,24 @@ export default function Navbar() {
 
       {open && (
         <div
-          className="md:hidden"
+          className="lg:hidden"
           style={{ background: "var(--paper)", borderTop: "1px solid var(--line)" }}
         >
           <nav className="mx-auto flex w-[min(1180px,92vw)] flex-col py-3">
-            {site.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="py-3 text-[14px] font-medium"
-                style={{ color: "var(--ink-soft)", borderBottom: "1px solid var(--line)" }}
-              >
-                {item.label}
-              </a>
-            ))}
+            {site.nav.map((item) => {
+              const Item = navItem(item.href);
+              return (
+                <Item
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="py-3 text-[14px] font-medium"
+                  style={{ color: "var(--ink-soft)", borderBottom: "1px solid var(--line)" }}
+                >
+                  {item.label}
+                </Item>
+              );
+            })}
             <Link
               href="/#contacto"
               onClick={() => setOpen(false)}
