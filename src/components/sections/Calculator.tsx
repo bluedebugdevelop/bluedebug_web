@@ -69,7 +69,8 @@ export default function Calculator() {
           Pon tus números y mira cuánto cuesta el trabajo manual
         </h2>
 
-        <div className="mt-14 grid gap-px lg:grid-cols-[0.85fr_1.15fr]" style={{ background: "var(--line)" }}>
+        {/* Whole fr units: with 0.85fr Chrome shrinks the column when the chart appears and leaves a gap. */}
+        <div className="mt-14 grid gap-px lg:grid-cols-[17fr_23fr]" style={{ background: "var(--line)" }}>
           {/* Controles */}
           <div className="flex flex-col gap-9 p-8" style={{ background: "var(--surface)" }}>
             <Field
@@ -114,12 +115,12 @@ export default function Calculator() {
               </div>
               <Metric
                 value={`${Math.round(result.monthly)}h`}
-                label="que podrías recuperar al mes"
+                label="recuperables al mes"
                 accent="var(--blue)"
               />
               <Metric
                 value={euros(result.yearlySaving)}
-                label="que podrías recuperar al año"
+                label="recuperables al año"
                 accent="var(--signal)"
               />
             </div>
