@@ -10,7 +10,6 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
-import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 type TypewriterSequence = {
@@ -59,6 +58,16 @@ export default function TypewriterTitle({
   }, [sequences]);
 
   useEffect(() => {
+    // With reduced motion there is no loop: the first phrase stays still.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timeoutRef.current = setTimeout(() => setDisplayText(sequencesRef.current[0]?.text ?? ""), 0);
+      return () => {
+        if (timeoutRef.current) {
+          clearTimeout(timeoutRef.current);
+        }
+      };
+    }
+
     const getTypingDelay = () => {
       if (!naturalVariance) {
         return typingSpeed;
@@ -167,32 +176,11 @@ export default function TypewriterTitle({
     naturalVariance,
   ]);
 
+  // One line of fixed height that inherits the type: the text around it never moves.
   return (
-    <div className="relative mx-auto w-full max-w-4xl py-24">
-      <div className="relative z-10 flex flex-col items-center justify-center text-center">
-        <motion.div
-          animate={{ opacity: 1 }}
-          className="flex items-center gap-1 font-mono text-4xl text-black tracking-tight md:text-6xl dark:text-white"
-          initial={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="inline-block min-h-[1.2em] min-w-[0.5em]">
-            {displayText}
-          </span>
-          <motion.span
-            animate={{
-              opacity: [1, 1, 0, 0],
-            }}
-            className="inline-block h-[1em] w-[3px] bg-black dark:bg-white"
-            transition={{
-              duration: 1,
-              repeat: Number.POSITIVE_INFINITY,
-              repeatType: "loop",
-              ease: "linear",
-            }}
-          />
-        </motion.div>
-      </div>
-    </div>
+    <span className="flex min-h-[1.5em] items-center gap-1 whitespace-nowrap">
+      {displayText}
+      <span className="blink h-[1em] w-[2px] bg-current" />
+    </span>
   );
 }
