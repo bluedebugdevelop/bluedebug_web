@@ -21,6 +21,10 @@ type Errors = Partial<Record<keyof Form, string>>;
 // Without a limit, a server that never answers leaves the button on "Enviando…" forever.
 const TIMEOUT_MS = 20_000;
 
+/** Lo lanza la calculadora al pulsar su enlace, con una línea que resume los valores. */
+export const CALCULATOR_EVENT = "bluedebug:calculadora";
+const MESSAGE_MAX = 4000;
+
 function validate(form: Form): Errors {
   const errors: Errors = {};
   if (!form.name.trim()) errors.name = "Hace falta tu nombre";
@@ -39,6 +43,7 @@ export default function Contact() {
   const ready = useSyncExternalStore(noSubscribe, () => true, () => false);
   const sentRef = useRef<HTMLDivElement>(null);
   const submitRef = useRef<HTMLButtonElement>(null);
+  const calculatorLine = useRef("");
   const fieldId = useId();
   const areaLabelId = useId();
   const areaErrorId = useId();
@@ -54,6 +59,27 @@ export default function Contact() {
       // The button lost the focus when the fieldset was disabled.
       submitRef.current?.focus({ preventScroll: true });
     }
+  }, [state]);
+
+  useEffect(() => {
+    if (state === "sending" || state === "sent") return;
+    const onCalculator = (event: Event) => {
+      const line = (event as CustomEvent<string>).detail;
+      const previous = calculatorLine.current;
+      calculatorLine.current = line;
+      setForm((current) => {
+        const { message } = current;
+        // Same values again: it is already there, maybe edited by hand.
+        if (message && line === previous) return current;
+        const next =
+          previous && message.includes(previous)
+            ? message.replace(previous, line)
+            : [message.trimEnd(), line].filter(Boolean).join("\n\n");
+        return next.length > MESSAGE_MAX ? current : { ...current, message: next };
+      });
+    };
+    window.addEventListener(CALCULATOR_EVENT, onCalculator);
+    return () => window.removeEventListener(CALCULATOR_EVENT, onCalculator);
   }, [state]);
 
   function change(field: keyof Form, value: string) {
@@ -225,7 +251,7 @@ export default function Contact() {
                 </span>
                 <textarea
                   rows={3}
-                  maxLength={4000}
+                  maxLength={MESSAGE_MAX}
                   autoComplete="off"
                   value={form.message}
                   onChange={(e) => change("message", e.target.value)}
