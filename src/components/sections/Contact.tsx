@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "motion/react";
+import { legalReady, owner } from "@/lib/legal-config";
 import { site } from "@/lib/site-config";
 
 const AREAS = [
@@ -264,6 +265,18 @@ export default function Contact() {
                   }}
                 />
               </label>
+
+              {legalReady && (
+                <p className="text-[0.85rem] leading-[1.6]" style={{ color: "var(--ink-soft)" }}>
+                  Responsable: {owner.name}. Usamos estos datos para contestarte y, si seguimos
+                  adelante, preparar el presupuesto. Puedes pedirnos verlos, corregirlos o borrarlos.
+                  Lo demás está en la{" "}
+                  <a href="/privacidad/" target="_blank" className="underline underline-offset-4">
+                    política de privacidad
+                  </a>
+                  .
+                </p>
+              )}
 
               <button
                 ref={submitRef}

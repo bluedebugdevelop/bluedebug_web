@@ -3,16 +3,20 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LegalPage from "@/components/LegalPage";
+import { getLegalPage, legalPages } from "@/data/legal";
 import { getService, serviceLinks, services } from "@/data/services";
 import { site } from "@/lib/site-config";
 
 type Params = { params: Promise<{ service: string }> };
 
-// Only the slugs listed in `services` exist; required for the static export.
+// Only the slugs listed in `services` and `legalPages` exist; required for the static export.
+// The legal ones live here because this list never comes out empty: on their own, a page
+// calling notFound() would be exported anyway, as a 404 text served with a 200.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map((s) => ({ service: s.slug }));
+  return [...services, ...legalPages].map((s) => ({ service: s.slug }));
 }
 
 // The per-page object replaces the layout's: the image has to be repeated here.
@@ -20,6 +24,15 @@ const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, type: "image/png" }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { service } = await params;
+  const legal = getLegalPage(service);
+  if (legal) {
+    return {
+      title: legal.title,
+      description: legal.description,
+      alternates: { canonical: `/${legal.slug}` },
+      robots: { index: false, follow: true },
+    };
+  }
   const s = getService(service);
   if (!s) return {};
   return {
@@ -57,6 +70,8 @@ const WARM = { ...LINE, background: "var(--paper-warm)" };
 
 export default async function ServicePage({ params }: Params) {
   const { service } = await params;
+  const legal = getLegalPage(service);
+  if (legal) return <LegalPage title={legal.title} intro={legal.intro} sections={legal.sections} />;
   const s = getService(service);
   if (!s) notFound();
 

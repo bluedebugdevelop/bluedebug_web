@@ -24,4 +24,7 @@
 - Prefetch requests for `/portfolio/*` segment files 404 in the console (Next 16 export naming); navigation is fine.
 - Pages cannot answer 301: old URLs are static pages with a meta refresh in `public/vistas/`. The VBStats legal ones
   are linked from the installed app — do not delete them.
+- Legal pages (`/aviso-legal`, `/privacidad`): text in `src/data/legal.tsx`, owner data only in
+  `src/lib/legal-config.ts`. While any required field is empty, neither the pages nor their links are built.
+- Everything in `public/` gets published. Logo drafts and spare captures live in `tools/`.
 - Service pages: `src/data/services.ts` + `app/[service]/page.tsx`. Adding one there puts it in the footer and sitemap.
