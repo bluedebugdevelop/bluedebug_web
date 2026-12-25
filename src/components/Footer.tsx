@@ -12,7 +12,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <Image
-                src="/logo-bd/logo-bd-256.png"
+                src="/logo-bd/logo-bd-68.webp"
                 alt=""
                 width={32}
                 height={32}

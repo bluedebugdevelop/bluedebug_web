@@ -28,7 +28,7 @@ export const apps: AppData[] = [
     tags: ["React", "Vite", "Web a cliente", "Datos automáticos", "Formularios"],
     status: "En producción · clubvoleiboloviedo.com",
     color: "#0B6EB4",
-    coverImage: "/cvo/01.png",
+    coverImage: "/cvo/01.jpg",
     orientation: "landscape",
     // Sin galería a propósito: para una web, entrar a verla vale más que once capturas.
     images: [],

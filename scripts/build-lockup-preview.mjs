@@ -17,9 +17,9 @@ if (!out) {
 
 let html = readFileSync(SRC, "utf8");
 
-// src="../public/loquesea.png" -> data URI
-html = html.replace(/src="\.\.\/public\/([^"]+\.(png|svg))"/g, (_m, rel, ext) => {
-  const b64 = readFileSync(path.join(ROOT, "public", rel)).toString("base64");
+// src="logo-bd/loquesea.png" -> data URI
+html = html.replace(/src="([^":]+\.(png|svg))"/g, (_m, rel, ext) => {
+  const b64 = readFileSync(path.join(ROOT, "tools", rel)).toString("base64");
   const mime = ext === "svg" ? "image/svg+xml" : "image/png";
   return `src="data:${mime};base64,${b64}"`;
 });

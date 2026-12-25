@@ -14,7 +14,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 // 256px basta: los lockups usan el logo a 56-120px, y a 256 aguanta el 2x sin pesar.
 const LOGO = path.join(ROOT, "public", "logo-bd", "logo-bd-256.png");
-const OUT_DIR = path.join(ROOT, "public", "logo-bd");
+const OUT_DIR = path.join(ROOT, "tools", "logo-bd");
 
 const AZUL = "#0892D0";
 const BLANCO = "#FFFFFF";
