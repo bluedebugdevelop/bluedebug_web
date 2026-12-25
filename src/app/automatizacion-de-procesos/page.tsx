@@ -288,7 +288,7 @@ export default function AutomatizacionDeProcesos() {
             >
               <span
                 className="mono inline-block px-2.5 py-1.5"
-                style={{ border: "1px solid var(--signal)", color: "var(--signal)" }}
+                style={{ border: "1px solid var(--signal)", color: "var(--signal-ink)" }}
               >
                 Prototipo funcional
               </span>
@@ -338,7 +338,7 @@ export default function AutomatizacionDeProcesos() {
                     <span className="font-display text-[1.06rem] font-bold tracking-[-0.02em]">{f.q}</span>
                     <span
                       className="mono shrink-0 transition-transform duration-200 group-open:rotate-45"
-                      style={{ color: "var(--signal)" }}
+                      style={{ color: "var(--signal-ink)" }}
                       aria-hidden
                     >
                       +

@@ -172,7 +172,7 @@ export default async function ServicePage({ params }: Params) {
                     <span className="font-display text-[1.06rem] font-bold tracking-[-0.02em]">{f.q}</span>
                     <span
                       className="mono shrink-0 transition-transform duration-200 group-open:rotate-45"
-                      style={{ color: "var(--signal)" }}
+                      style={{ color: "var(--signal-ink)" }}
                       aria-hidden
                     >
                       +

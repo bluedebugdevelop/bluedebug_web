@@ -44,7 +44,7 @@ export default function Method() {
           className="mono mt-6 flex items-center gap-2"
           style={{ color: "var(--ink-soft)" }}
         >
-          <span style={{ color: "var(--signal)" }}>&gt;</span>
+          <span style={{ color: "var(--signal-ink)" }}>&gt;</span>
           <TypewriterTitle
             sequences={[
               { text: "cronometrando el proceso", deleteAfter: true },
@@ -76,7 +76,7 @@ export default function Method() {
                 {step.text}
               </p>
               <div className="pl-5 lg:mt-7" style={{ borderLeft: "2px solid var(--signal)" }}>
-                <span className="mono" style={{ color: "var(--signal)" }}>
+                <span className="mono" style={{ color: "var(--signal-ink)" }}>
                   Te llevas
                 </span>
                 <p className="mt-2 text-[0.98rem] font-medium leading-[1.55]" style={{ color: "var(--ink)" }}>

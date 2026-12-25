@@ -62,7 +62,7 @@ export default async function AppDetail({ params }: Params) {
 
             <div className="mt-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div>
-                <span className="mono" style={{ color: "var(--signal)" }}>
+                <span className="mono" style={{ color: "var(--signal-ink)" }}>
                   {app.status}
                 </span>
                 <h1 className="font-display mt-5 text-[clamp(2.3rem,5vw,3.8rem)] font-extrabold leading-[1.03] tracking-[-0.042em]">

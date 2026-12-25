@@ -213,7 +213,7 @@ export default function Contact() {
                   })}
                 </div>
                 {errors.area && (
-                  <p id={areaErrorId} role="alert" className="mono mt-2" style={{ color: "var(--signal)" }}>
+                  <p id={areaErrorId} role="alert" className="mono mt-2" style={{ color: "var(--signal-ink)" }}>
                     {errors.area}
                   </p>
                 )}
@@ -230,7 +230,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={(e) => change("message", e.target.value)}
                   placeholder="Qué proceso te está comiendo el tiempo…"
-                  className={`mt-2 w-full px-4 py-3 text-[0.92rem] ${FOCUS}`}
+                  className={`mt-2 w-full px-4 py-3 text-[0.92rem] placeholder:text-[var(--ink-faint)] ${FOCUS}`}
                   style={{
                     background: "var(--paper)",
                     border: "1px solid var(--line-strong)",
@@ -250,7 +250,7 @@ export default function Contact() {
             </fieldset>
 
             {state === "unconfigured" && (
-              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal)" }}>
+              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal-ink)" }}>
                 El envío todavía no está conectado. Escríbenos directamente a{" "}
                 <a href={`mailto:${site.email}`} className="underline">
                   {site.email}
@@ -258,7 +258,7 @@ export default function Contact() {
               </p>
             )}
             {state === "error" && (
-              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal)" }}>
+              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal-ink)" }}>
                 No hemos podido enviarlo. Prueba otra vez o escríbenos a{" "}
                 <a href={`mailto:${site.email}`} className="underline">
                   {site.email}
@@ -266,7 +266,7 @@ export default function Contact() {
               </p>
             )}
             {state === "timeout" && (
-              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal)" }}>
+              <p role="alert" className="mono leading-[1.8]" style={{ color: "var(--signal-ink)" }}>
                 No hemos podido confirmar que haya llegado. Para asegurarte, escríbenos a{" "}
                 <a href={`mailto:${site.email}`} className="underline">
                   {site.email}
@@ -339,7 +339,7 @@ function Field({
         }}
       />
       {error && (
-        <span id={errorId} role="alert" className="mono mt-1.5 block" style={{ color: "var(--signal)" }}>
+        <span id={errorId} role="alert" className="mono mt-1.5 block" style={{ color: "var(--signal-ink)" }}>
           {error}
         </span>
       )}

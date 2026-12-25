@@ -94,7 +94,7 @@ export default function KnotDiagram() {
       </div>
 
       <svg viewBox="0 0 680 260" className="w-full" role="img" aria-label="Comparación entre el proceso manual, enredado y lento, y el proceso automatizado, un circuito limpio de 6 segundos">
-        <text x="0" y="12" className="mono" fontSize="10.5" fill="var(--signal)" letterSpacing="2">
+        <text x="0" y="12" className="mono" fontSize="10.5" fill="var(--signal-ink)" letterSpacing="2">
           HOY · A MANO · 4h 20m · 3 PERSONAS
         </text>
         <text x="0" y="156" className="mono" fontSize="10.5" fill="var(--blue)" letterSpacing="2">
@@ -140,7 +140,7 @@ export default function KnotDiagram() {
                 fill="#F6D9A8"
                 stroke="rgba(20,18,15,.25)"
               />
-              <text className="mono" x={0} y={3} fontSize="8" fill="#5A4A34" textAnchor="middle" letterSpacing="1">
+              <text className="mono" x={0} y={3} fill="#5A4A34" textAnchor="middle" style={{ fontSize: "9px", letterSpacing: "0.1em" }}>
                 {note.label}
               </text>
             </g>

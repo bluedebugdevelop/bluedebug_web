@@ -62,7 +62,7 @@ export default function FAQ() {
                   <span
                     className="mono shrink-0 transition-transform duration-200"
                     style={{
-                      color: isOpen ? "var(--signal)" : "var(--ink-faint)",
+                      color: isOpen ? "var(--signal-ink)" : "var(--ink-faint)",
                       transform: isOpen ? "rotate(45deg)" : "none",
                     }}
                   >
