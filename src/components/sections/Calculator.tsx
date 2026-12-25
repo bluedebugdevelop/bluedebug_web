@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { CALCULATOR_EVENT } from "@/components/sections/Contact";
+import { CALCULATOR_EVENT, CALCULATOR_PREFIX } from "@/components/sections/Contact";
 
 // The chart library is heavy and far below the fold: it is fetched when the section gets close.
 const CalculatorChart = dynamic(() => import("@/components/sections/CalculatorChart"), { ssr: false });
@@ -58,7 +58,7 @@ export default function Calculator() {
 
   function sendToForm() {
     const who = people === 1 ? `1 persona, ${hours} h a la semana` : `${people} personas, ${hours} h a la semana cada una`;
-    const line = `Datos de la calculadora: ${who}, ${cost} € por hora.`;
+    const line = `${CALCULATOR_PREFIX} ${who}, ${cost} € por hora.`;
     window.dispatchEvent(new CustomEvent(CALCULATOR_EVENT, { detail: line }));
   }
 

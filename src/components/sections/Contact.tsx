@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "motion/react";
-import { legalReady, owner } from "@/lib/legal-config";
 import { site } from "@/lib/site-config";
 
 const AREAS = [
@@ -24,6 +23,8 @@ const TIMEOUT_MS = 20_000;
 
 /** Lo lanza la calculadora al pulsar su enlace, con una línea que resume los valores. */
 export const CALCULATOR_EVENT = "bluedebug:calculadora";
+/** Cómo empieza esa línea: así se reconoce en el mensaje aunque la hayan editado. */
+export const CALCULATOR_PREFIX = "Datos de la calculadora:";
 const MESSAGE_MAX = 4000;
 
 function validate(form: Form): Errors {
@@ -36,7 +37,11 @@ function validate(form: Form): Errors {
 
 const noSubscribe = () => () => {};
 
-export default function Contact() {
+/**
+ * `ownerName` llega vacío mientras falten datos del titular. Se resuelve en el servidor:
+ * importar aquí `legal-config` los dejaría, incompletos, en el JavaScript público.
+ */
+export default function Contact({ ownerName }: { ownerName: string }) {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<State>("idle");
@@ -71,7 +76,7 @@ export default function Contact() {
       setForm((current) => {
         const { message } = current;
         // Same values again: it is already there, maybe edited by hand.
-        if (message && line === previous) return current;
+        if (line === previous && message.includes(CALCULATOR_PREFIX)) return current;
         const next =
           previous && message.includes(previous)
             ? message.replace(previous, line)
@@ -101,20 +106,24 @@ export default function Contact() {
     }
 
     setState("sending");
-    const signal = AbortSignal.timeout(TIMEOUT_MS);
+    // Not AbortSignal.timeout: older Safari lacks it and the form would stay locked.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
       const response = await fetch(site.contactEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        signal,
+        signal: controller.signal,
       });
       const data = await response.json().catch(() => null);
       if (response.ok) setState("sent");
       else if (data?.error === "unconfigured") setState("unconfigured");
       else setState("error");
     } catch {
-      setState(signal.aborted ? "timeout" : "error");
+      setState(controller.signal.aborted ? "timeout" : "error");
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -266,9 +275,9 @@ export default function Contact() {
                 />
               </label>
 
-              {legalReady && (
+              {ownerName && (
                 <p className="text-[0.85rem] leading-[1.6]" style={{ color: "var(--ink-soft)" }}>
-                  Responsable: {owner.name}. Usamos estos datos para contestarte y, si seguimos
+                  Responsable: {ownerName}. Usamos estos datos para contestarte y, si seguimos
                   adelante, preparar el presupuesto. Puedes pedirnos verlos, corregirlos o borrarlos.
                   Lo demás está en la{" "}
                   <a href="/privacidad/" target="_blank" className="underline underline-offset-4">

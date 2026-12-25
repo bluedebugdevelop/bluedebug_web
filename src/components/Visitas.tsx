@@ -32,11 +32,13 @@ function enviar(p: string, r: string, u: string) {
 }
 
 /**
- * Cuenta una visita por cada cambio de RUTA (no de #ancla ni de query). El
+ * Cuenta una visita por cada cambio de RUTA (no de #ancla ni de query). Una que no
+ * esté en `rutas` no existe, la escribe cualquiera y puede llevar datos personales:
+ * cuenta como «/404». El
  * origen y la campaña solo viajan en la primera página de la carga.
  * Nunca debe romper la web: todo va en try/catch.
  */
-export default function Visitas() {
+export default function Visitas({ rutas }: { rutas: string[] }) {
   const pathname = usePathname();
   const primera = useRef(true);
 
@@ -45,7 +47,8 @@ export default function Visitas() {
       if (location.hostname !== DOMINIO) return;
       const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
       if (nav.globalPrivacyControl || nav.doNotTrack === "1" || nav.webdriver) return;
-      const p = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname; // sin barra final
+      const ruta = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname; // sin barra final
+      const p = rutas.includes(ruta) ? ruta : "/404";
       const r = primera.current ? origenExterno(document.referrer) : "";
       const u = primera.current ? campana(location.search) : "";
       primera.current = false;
@@ -53,7 +56,7 @@ export default function Visitas() {
     } catch {
       /* contar visitas no puede romper la web */
     }
-  }, [pathname]);
+  }, [pathname, rutas]);
 
   return null;
 }

@@ -10,6 +10,7 @@ import Calculator from "@/components/sections/Calculator";
 import Work from "@/components/sections/Work";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
+import { legalReady, owner } from "@/lib/legal-config";
 
 export default function Home() {
   return (
@@ -25,7 +26,7 @@ export default function Home() {
         <Calculator />
         <Work />
         <FAQ />
-        <Contact />
+        <Contact ownerName={legalReady ? owner.name : ""} />
       </main>
       <Footer />
     </>
