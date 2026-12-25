@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import KnotDiagram from "@/components/KnotDiagram";
 
 const FACTS = [
-  "04 proyectos en producción",
+  "03 proyectos en producción",
   "02 federaciones deportivas",
   "0 hojas de papel",
 ];

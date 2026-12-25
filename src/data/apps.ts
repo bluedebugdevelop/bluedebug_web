@@ -68,22 +68,6 @@ export const apps: AppData[] = [
     images: Array.from({ length: 15 }, (_, i) => `/vbstats/${i + 1}.jpeg`),
     links: [{ label: "vbstats.app", href: "https://vbstats.app" }],
   },
-  {
-    slug: "cokitchen",
-    name: "CoKitchen",
-    tagline: "El inventario compartido de la cocina de casa",
-    description:
-      "App móvil para saber qué hay en casa, qué está a punto de caducar y qué falta comprar, con la lista sincronizada entre todos los que viven allí.",
-    longDescription:
-      "CoKitchen nació de un problema doméstico y muy repetido: nadie sabe qué hay en la nevera, se compra dos veces lo mismo y se tira comida caducada. La app mantiene un inventario compartido entre las personas que conviven, avisa de lo que está a punto de caducar y arma sola la lista de la compra con lo que falta. Es producto propio, y la captación de los primeros usuarios se hizo con contenido de alto guardado en Instagram y TikTok, sin invertir un euro en publicidad.",
-    tags: ["React Native", "Producto propio", "Inventario", "Growth"],
-    status: "Producto propio · 2025",
-    color: "#5A7D5A",
-    coverImage: "/cokitchen-logo.png",
-    orientation: "portrait",
-    images: [],
-    links: [{ label: "instagram.com/cokitchen_app", href: "https://instagram.com/cokitchen_app" }],
-  },
 ];
 
 export function getApp(slug: string): AppData | undefined {
