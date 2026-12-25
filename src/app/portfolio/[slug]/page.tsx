@@ -85,25 +85,30 @@ export default async function AppDetail({ params }: Params) {
                     </li>
                   ))}
                 </ul>
-                {app.link && (
-                  <a
-                    href={app.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2.5 text-[0.9rem] font-semibold text-white"
-                    style={{
-                      background: "var(--blue)",
-                      padding: "15px 26px",
-                      boxShadow: "var(--shadow-hard)",
-                    }}
-                  >
-                    Verla en {app.link.label} ↗
-                  </a>
-                )}
+                <div className="mt-8 flex flex-wrap gap-5">
+                  {app.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2.5 text-[0.9rem] font-semibold text-white"
+                      style={{
+                        background: "var(--blue)",
+                        padding: "15px 26px",
+                        boxShadow: "var(--shadow-hard)",
+                      }}
+                    >
+                      Verla en {link.label} ↗
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div
-                className="cornered relative aspect-[4/3] overflow-hidden"
+                className={`cornered relative overflow-hidden ${
+                  app.orientation === "landscape" ? "aspect-[4/3]" : "aspect-square lg:aspect-[4/3]"
+                }`}
                 style={{ border: "1px solid var(--line)", background: "var(--surface)" }}
               >
                 <Image
@@ -112,7 +117,7 @@ export default async function AppDetail({ params }: Params) {
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className={app.coverFit === "contain" ? "object-contain p-10" : "object-cover object-top"}
+                  className={app.orientation === "landscape" ? "object-cover object-top" : "object-contain p-6"}
                 />
               </div>
             </div>
