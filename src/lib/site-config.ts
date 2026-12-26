@@ -9,7 +9,7 @@ export const site = {
   claim:
     "Auditamos el trabajo manual que hace tu equipo, lo medimos en horas y construimos el sistema que lo sustituye.",
   stats: {
-    appsLive: 4,
+    appsLive: 3,
     federations: 2,
   },
   nav: [

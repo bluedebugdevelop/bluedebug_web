@@ -43,8 +43,6 @@ La primera consultoría es gratuita; solo se presupuesta el desarrollo.
   por la Federación de Voleibol del Principado de Asturias (FVBPA) y la
   Federació de Voleibol de les Illes Balears (FVBIB).
 - **VBStats** — estadísticas de voleibol en tiempo real por jugador y por set.
-- **CoKitchen** — inventario compartido de la cocina de casa: qué hay, qué
-  caduca y qué falta comprar.
 
 ## Contacto
 

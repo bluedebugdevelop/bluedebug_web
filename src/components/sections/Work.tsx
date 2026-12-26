@@ -17,9 +17,10 @@ export default function Work() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-px sm:grid-cols-2 lg:grid-cols-4" style={{ background: "var(--line)" }}>
+        <div className="mt-14 grid gap-px sm:grid-cols-2 lg:grid-cols-3" style={{ background: "var(--line)" }}>
           {apps.map((app) => (
-            <div key={app.slug}>
+            // Three cards in two columns: the web one takes the whole row.
+            <div key={app.slug} className={app.orientation === "landscape" ? "sm:max-lg:col-span-2" : ""}>
               <Link
                 href={`/portfolio/${app.slug}`}
                 className="group flex h-full flex-col"

@@ -12,6 +12,8 @@ type Phase = "idle" | "knot" | "notes" | "untangle" | "clean" | "done";
  * El hero no explica el antes/después: lo dibuja.
  * Primero el lío real (naranja, trazo suelto, con sus post-its),
  * luego se apaga y encima se traza el circuito limpio.
+ * Las cifras son inventadas y van rotuladas como ejemplo. Los rótulos son HTML
+ * y no texto del SVG, que en el móvil encoge hasta no leerse.
  */
 export default function KnotDiagram() {
   const [phase, setPhase] = useState<Phase>("idle");
@@ -84,23 +86,22 @@ export default function KnotDiagram() {
 
   return (
     <div ref={hostRef} className="cornered p-6 sm:p-7" style={{ background: "var(--surface)", border: "1px solid var(--line)" }}>
-      <div className="mb-4 flex items-baseline justify-between gap-4">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <span className="mono" style={{ color: "var(--blue)" }}>
           fig. 01 — mismo trabajo, dos caminos
         </span>
-        <span className="mono" style={{ color: "var(--ink-faint)" }}>
-          en bucle
+        <span
+          className="mono px-2.5 py-1.5"
+          style={{ border: "1px solid var(--signal)", color: "var(--signal-ink)" }}
+        >
+          Cifras de ejemplo
         </span>
       </div>
 
-      <svg viewBox="0 0 680 260" className="w-full" role="img" aria-label="Comparación entre el proceso manual, enredado y lento, y el proceso automatizado, un circuito limpio de 6 segundos">
-        <text x="0" y="12" className="mono" fontSize="10.5" fill="var(--signal)" letterSpacing="2">
-          HOY · A MANO · 4h 20m · 3 PERSONAS
-        </text>
-        <text x="0" y="156" className="mono" fontSize="10.5" fill="var(--blue)" letterSpacing="2">
-          CON BLUEDEBUG · 6s · 0 PERSONAS
-        </text>
-
+      <p className="mono" style={{ color: "var(--signal-ink)" }}>
+        hoy · a mano · 4h 20m · 3 personas
+      </p>
+      <svg viewBox="0 18 680 120" className="w-full" role="img" aria-label="El proceso a mano: un trazo enredado y lento">
         {/* el lío */}
         <path
           d="M14 74 C66 24 118 118 176 76 C232 34 196 128 148 104 C108 84 232 42 292 82 C352 122 250 132 262 68 C272 16 372 26 416 88 C458 148 526 124 504 66 C486 18 596 22 618 72 C632 104 650 66 666 60"
@@ -140,14 +141,18 @@ export default function KnotDiagram() {
                 fill="#F6D9A8"
                 stroke="rgba(20,18,15,.25)"
               />
-              <text className="mono" x={0} y={3} fontSize="8" fill="#5A4A34" textAnchor="middle" letterSpacing="1">
+              <text className="mono" x={0} y={3} fill="#5A4A34" textAnchor="middle" style={{ fontSize: "9px", letterSpacing: "0.1em" }}>
                 {note.label}
               </text>
             </g>
           ))}
         </g>
+      </svg>
 
-        {/* circuito limpio */}
+      <p className="mono mt-2" style={{ color: "var(--blue)" }}>
+        con BlueDebug · 6s · 0 personas
+      </p>
+      <svg viewBox="0 164 680 56" className="w-full" role="img" aria-label="El mismo proceso automatizado: un circuito limpio">
         <path
           d={CLEAN_PATH}
           fill="none"
@@ -179,24 +184,14 @@ export default function KnotDiagram() {
             path={CLEAN_PATH}
           />
         </circle>
-
-        <g transform="translate(0,244)">
-          <text className="mono" x={0} y={0} fontSize="10.5" fill="var(--ink-faint)" letterSpacing="2">
-            TIEMPO POR EXPEDIENTE
-          </text>
-          <text
-            x={198}
-            y={2}
-            className="font-display"
-            fontSize="18"
-            fontWeight={800}
-            fill="var(--ink)"
-            style={{ letterSpacing: "-0.03em" }}
-          >
-            {clock}
-          </text>
-        </g>
       </svg>
+
+      <p className="mt-2 flex items-baseline gap-3">
+        <span className="mono" style={{ color: "var(--ink-faint)" }}>
+          tiempo por expediente
+        </span>
+        <span className="font-display text-[18px] font-extrabold tracking-[-0.03em]">{clock}</span>
+      </p>
     </div>
   );
 }

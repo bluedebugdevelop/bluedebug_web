@@ -200,12 +200,14 @@
 
   --ink: #10202E;
   --ink-soft: #4A5F72;
-  --ink-faint: #7A8FA3;
+  --ink-faint: #5B7083;
 
   --blue: #0B6EB4;
   --blue-deep: #0F4C81;
   --blue-wash: #F1F7FC;
   --signal: #E8590C;
+  /* El mismo naranja para texto pequeño: --signal no llega a 4,5:1 sobre los fondos claros. */
+  --signal-ink: #BD4509;
   --signal-wash: #FDF1EA;
 
   --line: rgba(16, 32, 46, 0.14);
@@ -237,14 +239,14 @@ body {
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--paper); border-left: 1px solid var(--line); }
-::-webkit-scrollbar-thumb { background: var(--ink-faint); }
+::-webkit-scrollbar-thumb { background: #7A8FA3; }
 ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
 
 /* ── Tipografía ── */
 .mono {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.2em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 500;
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import { site } from "@/lib/site-config";
+import { apps } from "@/data/apps";
+import { legalPages } from "@/data/legal";
+import { serviceLinks } from "@/data/services";
 import Visitas from "@/components/Visitas";
 import "./globals.css";
 
@@ -80,6 +83,14 @@ const jsonLd = {
       name: site.name,
       url: site.domain,
       email: site.email,
+      logo: `${site.domain}/logo-bd/logo-bd-256.png`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Gijón",
+        addressRegion: "Asturias",
+        addressCountry: "ES",
+      },
+      sameAs: ["https://play.google.com/store/apps/developer?id=BlueDebug"],
       foundingDate: site.founded,
       description: site.claim,
       areaServed: "ES",
@@ -100,6 +111,14 @@ const jsonLd = {
   ],
 };
 
+// Las páginas publicadas, para el contador de visitas.
+const rutas = [
+  "/",
+  ...serviceLinks.map((s) => `/${s.slug}`),
+  ...apps.map((app) => `/portfolio/${app.slug}`),
+  ...legalPages.map((page) => `/${page.slug}`),
+];
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -110,7 +129,7 @@ export default function RootLayout({
     >
       <body className="antialiased" suppressHydrationWarning>
         {children}
-        <Visitas />
+        <Visitas rutas={rutas} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

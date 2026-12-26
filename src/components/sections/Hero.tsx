@@ -3,38 +3,24 @@
 import { motion } from "motion/react";
 import KnotDiagram from "@/components/KnotDiagram";
 
-const fade = {
-  hidden: { opacity: 0, y: 20 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
-
 const FACTS = [
-  "04 proyectos en producción",
+  "03 proyectos en producción",
   "02 federaciones deportivas",
   "0 hojas de papel",
 ];
 
+/** El texto sale ya visible en el HTML: solo se animan el subrayado y el dibujo. */
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pt-[132px] pb-20 lg:pb-28">
       <div className="mx-auto grid w-[min(1180px,92vw)] items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
         <div>
-          <motion.div custom={0} variants={fade} initial="hidden" animate="show" className="mono" style={{ color: "var(--blue)" }}>
+          <div className="mono" style={{ color: "var(--blue)" }}>
             BlueDebug / ingeniería de procesos — Gijón, desde 2025
             <span className="blink">▮</span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            custom={1}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            className="font-display mt-6 text-[clamp(2.5rem,5.6vw,4.3rem)] font-extrabold leading-[1.02] tracking-[-0.042em]"
-          >
+          <h1 className="font-display mt-6 text-[clamp(2.5rem,5.6vw,4.3rem)] font-extrabold leading-[1.02] tracking-[-0.042em]">
             El trabajo manual
             <br />
             que sobra,{" "}
@@ -49,28 +35,15 @@ export default function Hero() {
                 style={{ background: "var(--signal)" }}
               />
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            custom={2}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            className="mt-6 max-w-[30rem] text-[1.05rem] leading-[1.7]"
-            style={{ color: "var(--ink-soft)" }}
-          >
+          <p className="mt-6 max-w-[30rem] text-[1.05rem] leading-[1.7]" style={{ color: "var(--ink-soft)" }}>
             No vendemos IA ni transformación digital. Auditamos lo que tu equipo
             hace a mano, lo medimos en horas y construimos el sistema que lo
             sustituye.
-          </motion.p>
+          </p>
 
-          <motion.div
-            custom={3}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            className="mt-9 flex flex-wrap items-center gap-5"
-          >
+          <div className="mt-9 flex flex-wrap items-center gap-5">
             <a
               href="#contacto"
               className="inline-flex items-center gap-2.5 text-[0.9rem] font-semibold text-white transition-all duration-150"
@@ -97,20 +70,13 @@ export default function Hero() {
             >
               Ver cómo trabajamos
             </a>
-          </motion.div>
+          </div>
 
-          <motion.ul
-            custom={4}
-            variants={fade}
-            initial="hidden"
-            animate="show"
-            className="mono mt-11 flex flex-wrap gap-x-8 gap-y-3"
-            style={{ color: "var(--ink-faint)" }}
-          >
+          <ul className="mono mt-11 flex flex-wrap gap-x-8 gap-y-3" style={{ color: "var(--ink-faint)" }}>
             {FACTS.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}
-          </motion.ul>
+          </ul>
         </div>
 
         <motion.div

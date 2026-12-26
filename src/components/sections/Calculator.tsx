@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import AreaChart, { Area } from "@/components/charts/area-chart";
-import Grid from "@/components/charts/grid";
-import XAxis from "@/components/charts/x-axis";
+import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { CALCULATOR_EVENT, CALCULATOR_PREFIX } from "@/components/sections/Contact";
+
+// The chart library is heavy and far below the fold: it is fetched when the section gets close.
+const CalculatorChart = dynamic(() => import("@/components/sections/CalculatorChart"), { ssr: false });
 
 const BASE_YEAR = 2026;
 
@@ -22,19 +24,43 @@ export default function Calculator() {
   const [people, setPeople] = useState(4);
   const [hours, setHours] = useState(6);
   const [cost, setCost] = useState(22);
+  const [near, setNear] = useState(false);
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = chartRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const result = useMemo(() => {
     const weekly = people * hours * RECOVERY_RATE;
     const yearlyHours = weekly * 46;
     const monthly = yearlyHours / 12;
-    const yearlyCost = yearlyHours * cost;
+    const yearlySaving = yearlyHours * cost;
+    const yearlyCost = people * hours * 46 * cost;
     const data = Array.from({ length: 12 }, (_, i) => ({
       date: new Date(BASE_YEAR, i, 1),
       // Multiply before dividing so the last point matches the yearly figure.
       horas: Math.round((yearlyHours * (i + 1)) / 12),
     }));
-    return { weekly, monthly, yearlyHours, yearlyCost, data };
+    return { monthly, yearlyHours, yearlySaving, yearlyCost, data };
   }, [people, hours, cost]);
+
+  function sendToForm() {
+    const who = people === 1 ? `1 persona, ${hours} h a la semana` : `${people} personas, ${hours} h a la semana cada una`;
+    const line = `${CALCULATOR_PREFIX} ${who}, ${cost} € por hora.`;
+    window.dispatchEvent(new CustomEvent(CALCULATOR_EVENT, { detail: line }));
+  }
 
   return (
     <section id="calculadora" className="py-20 lg:py-28" style={{ borderTop: "1px solid var(--line)" }}>
@@ -43,7 +69,8 @@ export default function Calculator() {
           Pon tus números y mira cuánto cuesta el trabajo manual
         </h2>
 
-        <div className="mt-14 grid gap-px lg:grid-cols-[0.85fr_1.15fr]" style={{ background: "var(--line)" }}>
+        {/* Whole fr units: with 0.85fr Chrome shrinks the column when the chart appears and leaves a gap. */}
+        <div className="mt-14 grid gap-px lg:grid-cols-[17fr_23fr]" style={{ background: "var(--line)" }}>
           {/* Controles */}
           <div className="flex flex-col gap-9 p-8" style={{ background: "var(--surface)" }}>
             <Field
@@ -71,7 +98,7 @@ export default function Calculator() {
               suffix="€ / hora"
             />
             <p className="mono leading-[1.9]" style={{ color: "var(--ink-faint)" }}>
-              Calculado sobre el 75% del tiempo: revisar y supervisar sigue
+              Lo recuperable es el 75% del tiempo: revisar y supervisar sigue
               costando algo. 46 semanas laborables al año.
             </p>
           </div>
@@ -79,45 +106,39 @@ export default function Calculator() {
           {/* Resultado */}
           <div className="p-8" style={{ background: "var(--surface)" }}>
             <div className="grid grid-cols-2 gap-px" style={{ background: "var(--line)" }}>
+              <div className="col-span-2">
+                <Metric
+                  value={euros(result.yearlyCost)}
+                  label="que te cuesta al año"
+                  accent="var(--ink)"
+                />
+              </div>
               <Metric
                 value={`${Math.round(result.monthly)}h`}
-                label="recuperadas al mes"
+                label="recuperables al mes"
                 accent="var(--blue)"
               />
               <Metric
-                value={euros(result.yearlyCost)}
-                label="que te cuesta al año"
+                value={euros(result.yearlySaving)}
+                label="recuperables al año"
                 accent="var(--signal)"
               />
             </div>
 
             <div className="mono mt-8 mb-2 flex items-baseline justify-between" style={{ color: "var(--ink-faint)" }}>
-              <span>horas acumuladas · primer año</span>
+              <span>horas recuperables · primer año</span>
               <span style={{ color: "var(--blue)" }}>
                 {Math.round(result.yearlyHours)}h
               </span>
             </div>
 
-            <AreaChart
-              data={result.data}
-              xDataKey="date"
-              aspectRatio="16 / 7"
-              margin={{ top: 16, right: 8, bottom: 28, left: 34 }}
-              revealSignature={`${people}-${hours}-${cost}`}
-            >
-              <Grid />
-              <XAxis numTicks={4} />
-              <Area
-                dataKey="horas"
-                stroke="var(--blue)"
-                fill="var(--blue)"
-                fillOpacity={0.16}
-                strokeWidth={2.2}
-              />
-            </AreaChart>
+            <div ref={chartRef} className="aspect-[16/7]">
+              {near && <CalculatorChart data={result.data} revealSignature={`${people}-${hours}-${cost}`} />}
+            </div>
 
             <a
               href="#contacto"
+              onClick={sendToForm}
               className="mt-6 inline-flex text-[0.88rem] font-semibold text-white transition-all duration-150"
               style={{ background: "var(--blue)", padding: "14px 24px" }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "var(--ink)")}

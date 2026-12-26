@@ -1,8 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-
 const QUESTIONS = [
   {
     q: "¿Cuánto cuesta la primera consultoría?",
@@ -31,8 +26,6 @@ const QUESTIONS = [
 ];
 
 export default function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
-
   return (
     <section
       className="py-20 lg:py-28"
@@ -46,50 +39,29 @@ export default function FAQ() {
         </div>
 
         <div style={{ borderTop: "1px solid var(--line-strong)" }}>
-          {QUESTIONS.map((item, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={item.q} style={{ borderBottom: "1px solid var(--line)" }}>
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-6 py-5 text-left"
+          {QUESTIONS.map((item, i) => (
+            // Same name: opening one closes the others.
+            <details
+              key={item.q}
+              name="faq"
+              open={i === 0}
+              className="group"
+              style={{ borderBottom: "1px solid var(--line)" }}
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                <span className="font-display text-[1.06rem] font-bold tracking-[-0.02em]">{item.q}</span>
+                <span
+                  className="mono shrink-0 text-[var(--ink-faint)] transition-transform duration-200 group-open:rotate-45 group-open:text-[var(--signal-ink)]"
+                  aria-hidden
                 >
-                  <span className="font-display text-[1.06rem] font-bold tracking-[-0.02em]">
-                    {item.q}
-                  </span>
-                  <span
-                    className="mono shrink-0 transition-transform duration-200"
-                    style={{
-                      color: isOpen ? "var(--signal)" : "var(--ink-faint)",
-                      transform: isOpen ? "rotate(45deg)" : "none",
-                    }}
-                  >
-                    +
-                  </span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p
-                        className="max-w-[60ch] pb-6 text-[0.96rem] leading-[1.7]"
-                        style={{ color: "var(--ink-soft)" }}
-                      >
-                        {item.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+                  +
+                </span>
+              </summary>
+              <p className="max-w-[60ch] pb-6 text-[0.96rem] leading-[1.7]" style={{ color: "var(--ink-soft)" }}>
+                {item.a}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

@@ -10,10 +10,9 @@ export type AppData = {
   coverImage: string;
   /** Encuadre de las capturas: móvil en vertical o web en horizontal. */
   orientation: "portrait" | "landscape";
-  /** `contain` para logos y capturas que no deben recortarse. */
-  coverFit?: "cover" | "contain";
   images: string[];
-  link?: { label: string; href: string };
+  /** Dónde verla: su web o sus fichas en las tiendas. El texto sigue a «Verla en». */
+  links: { label: string; href: string }[];
 };
 
 export const apps: AppData[] = [
@@ -28,11 +27,11 @@ export const apps: AppData[] = [
     tags: ["React", "Vite", "Web a cliente", "Datos automáticos", "Formularios"],
     status: "En producción · clubvoleiboloviedo.com",
     color: "#0B6EB4",
-    coverImage: "/cvo/01.png",
+    coverImage: "/cvo/01.jpg",
     orientation: "landscape",
     // Sin galería a propósito: para una web, entrar a verla vale más que once capturas.
     images: [],
-    link: { label: "clubvoleiboloviedo.com", href: "https://clubvoleiboloviedo.com" },
+    links: [{ label: "clubvoleiboloviedo.com", href: "https://clubvoleiboloviedo.com" }],
   },
   {
     slug: "alignme",
@@ -48,6 +47,10 @@ export const apps: AppData[] = [
     coverImage: "/alignme-screenshot.jpeg",
     orientation: "portrait",
     images: Array.from({ length: 5 }, (_, i) => `/alignme/${i + 1}.jpeg`),
+    links: [
+      { label: "la App Store", href: "https://apps.apple.com/es/app/alignme/id6753316011" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.alignme" },
+    ],
   },
   {
     slug: "vbstats",
@@ -60,26 +63,10 @@ export const apps: AppData[] = [
     tags: ["React Native", "Estadísticas", "Deportes", "Tiempo real", "Cloud sync"],
     status: "Producto propio · activo",
     color: "#E91E8C",
-    coverImage: "/vbstats-screenshot.png",
+    coverImage: "/vbstats/12.jpeg",
     orientation: "portrait",
     images: Array.from({ length: 15 }, (_, i) => `/vbstats/${i + 1}.jpeg`),
-  },
-  {
-    slug: "cokitchen",
-    name: "CoKitchen",
-    tagline: "El inventario compartido de la cocina de casa",
-    description:
-      "App móvil para saber qué hay en casa, qué está a punto de caducar y qué falta comprar, con la lista sincronizada entre todos los que viven allí.",
-    longDescription:
-      "CoKitchen nació de un problema doméstico y muy repetido: nadie sabe qué hay en la nevera, se compra dos veces lo mismo y se tira comida caducada. La app mantiene un inventario compartido entre las personas que conviven, avisa de lo que está a punto de caducar y arma sola la lista de la compra con lo que falta. Es producto propio, y la captación de los primeros usuarios se hizo con contenido de alto guardado en Instagram y TikTok, sin invertir un euro en publicidad.",
-    tags: ["React Native", "Producto propio", "Inventario", "Growth"],
-    status: "Producto propio · 2025",
-    color: "#5A7D5A",
-    coverImage: "/cokitchen-logo.png",
-    orientation: "portrait",
-    coverFit: "contain",
-    images: [],
-    link: { label: "instagram.com/cokitchen_app", href: "https://instagram.com/cokitchen_app" },
+    links: [{ label: "vbstats.app", href: "https://vbstats.app" }],
   },
 ];
 

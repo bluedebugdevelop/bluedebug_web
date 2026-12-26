@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { legalLinks } from "@/lib/legal-config";
 import { site } from "@/lib/site-config";
 import { apps } from "@/data/apps";
 import { serviceLinks } from "@/data/services";
@@ -12,7 +13,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <Image
-                src="/logo-bd/logo-bd-256.png"
+                src="/logo-bd/logo-bd-68.webp"
                 alt=""
                 width={32}
                 height={32}
@@ -100,6 +101,11 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()} BlueDebug — Automatización de procesos
           </span>
+          {legalLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="underline-offset-4 hover:underline">
+              {link.label}
+            </Link>
+          ))}
           <span>Hecho en Gijón, Asturias</span>
         </div>
       </div>
